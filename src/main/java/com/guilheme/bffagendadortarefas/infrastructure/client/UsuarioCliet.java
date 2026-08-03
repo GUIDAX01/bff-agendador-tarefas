@@ -4,12 +4,15 @@ import com.guilheme.bffagendadortarefas.business.dto.in.EnderecoDTORequest;
 import com.guilheme.bffagendadortarefas.business.dto.in.LoginDTORequest;
 import com.guilheme.bffagendadortarefas.business.dto.in.TelefoneDTORequest;
 import com.guilheme.bffagendadortarefas.business.dto.in.UsuarioDTORequest;
+import com.guilheme.bffagendadortarefas.business.dto.out.ViaCepDTOResponse;
+import com.guilheme.bffagendadortarefas.infrastructure.client.config.FeignConfig;
 import org.springframework.cloud.openfeign.FeignClient;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 //Ele se comporta como se fosse o Postman
-@FeignClient(value = "usuario", url = "${usuario.url}")
+@FeignClient(value = "usuario", url = "${usuario.url}", configuration = FeignConfig.class)
 public interface UsuarioCliet {
 
     @GetMapping
@@ -47,6 +50,9 @@ public interface UsuarioCliet {
     @PostMapping("/telefone")
     TelefoneDTORequest cadastraTelefone(@RequestBody TelefoneDTORequest dto,
                                         @RequestHeader("Authorization") String token);
+
+    @GetMapping("/endereco/{cep}")
+    ViaCepDTOResponse buscarDadosCep(@PathVariable("cep") String cep);
 
 }
 

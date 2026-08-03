@@ -4,6 +4,7 @@ import com.guilheme.bffagendadortarefas.business.dto.in.EnderecoDTORequest;
 import com.guilheme.bffagendadortarefas.business.dto.in.LoginDTORequest;
 import com.guilheme.bffagendadortarefas.business.dto.in.TelefoneDTORequest;
 import com.guilheme.bffagendadortarefas.business.dto.in.UsuarioDTORequest;
+import com.guilheme.bffagendadortarefas.business.dto.out.ViaCepDTOResponse;
 import com.guilheme.bffagendadortarefas.infrastructure.client.UsuarioCliet;
 import lombok.RequiredArgsConstructor;
 
@@ -50,6 +51,10 @@ public class UsuarioService {
 
     public TelefoneDTORequest cadastraTelefone(String token, TelefoneDTORequest dto){
         return cliet.cadastraTelefone(dto, token);
+    }
+
+    public ViaCepDTOResponse buscarEnderecoPorCep(String cep){
+        return cliet.buscarDadosCep(cep);
     }
 
 }
